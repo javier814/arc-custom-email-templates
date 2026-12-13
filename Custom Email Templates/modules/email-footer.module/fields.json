@@ -1,0 +1,73 @@
+[ {
+  "id" : "6af4a422-f11e-daf1-5d39-4b6afc9fa8ee",
+  "name" : "footer_logo",
+  "label" : "Footer Logo",
+  "required" : false,
+  "locked" : true,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : null,
+    "loading" : "lazy"
+  }
+}, {
+  "id" : "65f2cfa6-ed02-5438-aa29-b0c1065dd772",
+  "name" : "footer_links",
+  "label" : "Footer Locations",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 0,
+    "max" : 12,
+    "sorting_label_field" : "",
+    "default" : null
+  },
+  "children" : [ {
+    "id" : "34fe0afc-9901-4c67-1f3b-642b7b1eb451",
+    "name" : "link_label",
+    "label" : "Link Label",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null
+  }, {
+    "id" : "69f947f7-c51f-3277-8370-63d02163da7b",
+    "name" : "link",
+    "label" : "Link",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "EMAIL_ADDRESS", "BLOG", "PHONE_NUMBER" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "display_width" : null,
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : ""
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "group_occurrence_meta" : null,
+  "type" : "group",
+  "display_width" : null,
+  "default" : [ ]
+}, {
+  "id" : "dfc0ea72-e1af-eac0-069d-8254fafb7a29",
+  "name" : "post_terms_text",
+  "label" : "Post-terms text",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "display_width" : null,
+  "default" : "<p style=\"font-size: 12px;\"><span>You have received this email from Architectus as your details are on our database.</span><br><br></p>"
+} ]

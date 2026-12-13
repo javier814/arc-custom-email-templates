@@ -1,0 +1,427 @@
+<!--
+    label: DEV Master Template
+    templateType: email
+    isAvailableForNewContent: true
+-->
+<!doctype html>
+<html>
+  <head>
+    <title>{% if content.html_title and content.html_title != '' %}{{ content.html_title }}{% else %}{{ content.body.subject }}{% endif %}</title>
+    {% if content.meta_description %}<meta name="description" content="{{ content.meta_description }}"/>{% endif %}
+    {% set branding = content.widgets.module_175331401871614.body.branding %}
+
+    {% set header_hero_image = "" %}
+    {% set header_logo_image = "" %}
+    {% set footer_logo_image = "" %}
+    {% set branding_color_1 = "" %}
+    {% set branding_color_2 = "" %}
+    {% set instagram_logo_image = "" %}
+    {% set linkedin_logo_image = "" %}
+    {% set date_dot_image = "" %}
+    {% set primary_button_color = "" %}
+    {% set footer_links_color = "" %}
+
+    {% if branding == 'wellbeing' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/wellbeing-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-wellbeing.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-wellbeing.png" %}
+      {% set branding_color_1 = "#192641" %}
+      {% set branding_color_2 = "#3c9cd7" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/wellbeing-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/wellbeing-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/wellbeing-dot.png" %}
+      {% set primary_button_color = "#192641" %}
+    {% elif branding == 'learning' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/learning-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom.png" %}
+      {% set branding_color_1 = "#5d95b9" %}
+      {% set branding_color_2 = "#e1c733" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/learning-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/learning-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/learning-dot.png" %}
+      {% set primary_button_color = "#5d95b9" %}
+    {% elif branding == 'it' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/it-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-it.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-it.png" %}
+      {% set branding_color_1 = "#b8d6f0" %}
+      {% set branding_color_2 = "#22326e" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/it-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/it-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/it-dot.png" %}
+      {% set primary_button_color = "#22326e" %}
+    {% elif branding == 'finance' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/finance-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-finance.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-finance.png" %}
+      {% set branding_color_1 = "#bfbfbf" %}
+      {% set branding_color_2 = "#22326e" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/finance-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/fiance-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/finance-dot.png" %}
+      {% set primary_button_color = "#22326e" %}
+    {% elif branding == 'responsibility' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/responsibility-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-responsibility.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-responsibility.png" %}
+      {% set branding_color_1 = "#396e52" %}
+      {% set branding_color_2 = "#fad5e5" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/responsibility-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/responsibility-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/responsibility-dot.png" %}
+      {% set primary_button_color = "#396e52" %}
+    {% elif branding == 'people' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/people-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-people.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-people.png" %}
+      {% set branding_color_1 = "#192641" %}
+      {% set branding_color_2 = "#3c9cd7" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/people-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/people-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/people-dot.png" %}
+      {% set primary_button_color = "#192641" %}
+    {% elif branding == 'studio' %}
+      {# set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/operations-title.png" #}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/dev-studio-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-operations.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-operations.png" %}
+      {% set branding_color_1 = "#b44d58" %}
+      {% set branding_color_2 = "#c0e2ca" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/operations-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/operations-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/operations-dot.png" %}
+      {% set primary_button_color = "#b44d58" %}
+    {% elif branding == 'design' or branding == 'sectors' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/design-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-design.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-design.png" %}
+      {% set branding_color_1 = "#ffc832" %}
+      {% set branding_color_2 = "#ffffff" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/design-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/design-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/design-dot.png" %}
+      {% set primary_button_color = "#ffc832" %}
+      {% set footer_links_color = "#ffc832" %}
+    {% elif branding == 'delivery' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/delivery-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-delivery.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-delivery.png" %}
+      {% set branding_color_1 = "#895880" %}
+      {% set branding_color_2 = "#7ed3f7" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/delivery-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/delivery-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/delivery-dot.png" %}
+      {% set primary_button_color = "#895880" %}
+    {% elif branding == 'client_comms' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/client-comms-title.png" %} 
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-client-comms.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-client-comms.png" %}
+      {% set branding_color_1 = "#f15f3d" %}
+      {% set branding_color_2 = "#faa61a" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/comms-instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/comms-linkedin.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/comms-dot.png" %}
+      {% set primary_button_color = "#f15f3d" %}
+    {% elif branding == 'digital_ai' %}
+      {% set header_hero_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/digital-title.png" %}
+      {% set header_logo_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Logos/Hubspot%20buttons_Digital%2BAI_Header%20Logo.png" %}
+      {% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Logos/Hubspot%20buttons_Digital%2BAI_Footer%20Logo.png" %}
+      {% set branding_color_1 = "#63d9a6" %}
+      {% set branding_color_2 = "#336b66" %}
+      {% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/Hubspot%20buttons_Digital%2BAI_Instagram.png" %}
+      {% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Social%20Media%20Icons/Hubspot%20buttons_Digital%2BAI_LinkedIn_.png" %}
+      {% set date_dot_image = "https://144803023.fs1.hubspotusercontent-ap1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/Hubspot%20EDM%20Asset_Digital%2BAI_Date-Dot.png" %}
+      {% set primary_button_color = "#63d9a6" %}
+      {% set footer_links_color = "#336b66" %}
+
+    {% endif %}
+
+    <style type="text/css" id="hs-inline-css">
+      /*<![CDATA[*/
+      /* everything in this style tag will be inlined onto matching elements */
+      html,.email-wrapper {
+        font-size: 21px;
+      }
+
+      .email-wrapper {
+         font-family: 'Arial', arial, sans-serif;
+      }
+      
+      .email-wrapper .header-container,
+      .email-wrapper #top-bar {
+        background-color: {{ branding_color_1 }};
+        color: {{ branding_color_2 }};
+      }
+
+      .email-wrapper .header-container .date-field {
+        color: {{ branding_color_2 }};
+      }
+
+      .email-intro__text p:first-child {
+        margin-top: 0;
+      }
+      
+      .email-wrapper .footer,
+      .email-wrapper .footer a,
+      .email-wrapper .footer .footer__link,
+      .email-wrapper .footer .footer__link span {
+        color: {{ footer_links_color if footer_links_color else branding_color_2 }};
+        font-weight: 400 !important;
+      }
+      
+      #footer {
+        color: {{ branding_color_1 }};
+      }
+      
+      .email-wrapper .footer a,
+      .email-wrapper .footer .footer__link span{
+        font-size: 14px !important;
+      }
+
+      .email-wrapper .footer .social-media-link {
+        background-color: {{ branding_color_1 }};
+      }
+
+      .email-wrapper .footer__terms {
+        color: #a2a4a6;
+        font-size: 12px;
+      }
+
+      .email-wrapper .footer__terms p {
+        margin: 0;
+      }
+
+      .email-wrapper .footer__terms p:first-child {
+        margin-top: 24px;
+      }
+      
+
+      .button--primary {
+        color: #ffffff;
+        line-height: 24px;
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+        margin: 0;
+        font-size: 19px;
+      }
+      
+      .cta-item-wrapper {
+        /* background-color: {{ branding_color_1 }}; */
+      }
+      
+      .email-intro__text {
+        word-wrap: break-word;
+     
+        overflow-wrap: break-word;
+        max-width: 600px;
+        font-size: 20px;
+        margin: 0 auto;
+      }
+
+      /* i.t specific styles */
+
+      .email-wrapper--it .footer,
+      .email-wrapper--it .footer a,
+      .email-wrapper--it .footer .footer__link,
+      .email-wrapper--it .footer .footer__link span,
+      .email-wrapper--it #footer {
+        color: {{ branding_color_2 }};
+      }
+
+      .email-wrapper--it .footer .social-media-link {
+        background-color: {{ branding_color_2 }};
+      }
+
+      .email-wrapper--it .cta-item-wrapper {
+        /*background-color: {{ branding_color_2 }}*/
+      }
+      
+      
+      /* i.t specific styles end */
+
+      /* finance specific styles */
+
+      .email-wrapper--finance .footer,
+      .email-wrapper--finance .footer a,
+      .email-wrapper--finance .footer .footer__link span,
+      .email-wrapper--finance .footer .footer__link,
+      .email-wrapper--finance #footer {
+        color: {{ footer_links_color if footer_links_color else branding_color_2 }};
+      }
+
+      .email-wrapper--finance .footer .social-media-link {
+        background-color: {{ branding_color_2 }};
+      }
+
+      .email-wrapper--finance .cta-item-wrapper {
+        {#background-color: {{ branding_color_2 }}#}
+      }
+      /* finance specific styles end */
+    
+      /*]]>*/
+      
+
+      table {
+        border-collapse: collapse;
+        border-spacing: 0;
+      }
+
+      .email-intro__text {
+        hyphens: none !important;
+        -webkit-hyphens: none !important;
+        -ms-hyphens: none !important;
+        /*word-break: normal !important;*/
+        overflow-wrap: normal !important;
+        word-break: keep-all !important;
+      }
+
+
+
+    </style>
+    
+    <!--[if mso]>
+    <style type="text/css">
+    .date-field {
+      line-height: 40px !important;
+      height: 40px !important;
+      vertical-align: middle !important;
+    }
+    .date-field span {
+      line-height: 40px !important;
+      vertical-align: middle !important;
+    }
+    .email-wrapper {
+      font-family: 'Arial', arial, sans-serif;
+    }
+    </style>
+    <![endif]-->
+
+
+
+  </head>
+  <body class="email-wrapper email-wrapper--{{ branding }}">
+    <!-- Preview text (text which appears right after subject in certain email clients) -->
+    <div id="preview_text" style="display:none;">{% text "preview_text" label="Preview Text <span class=help-text>This will be used as the preview text that displays in some email clients</span>", value="", no_wrapper=True %}</div>
+    <!-- View as webpage link -->
+    {% if content.create_page %}
+    <div>
+      Not rendering correctly? <a class="hubspot-mergetag" data-viewaswebpage="true" href="{{ view_as_page_url }}">View this email as a web page</a>.
+    </div>
+    {% endif %}
+    <table id="InnerTable" align="center" border="0" cellpadding="0" cellspacing="0" width="100%" class="w600" style="border-collapse: collapse; ">
+      <tbody>
+    {% module "module_175331401871614"
+      path="/Custom Email Templates/modules/DEV-brand-header",
+      label="Dev Header",
+      offset=0,
+      width=12,
+      branding="",
+    %}
+    {% module "module_175331417741015" path="/Custom Email Templates/modules/DEV-email-body", label="DEV Body" %}
+    {% module "module_175331421086816"
+        path="/Custom Email Templates/modules/DEV-email-footer",
+        label="DEV Footer",
+        offset=0,
+        width=12,
+        footer_links=[ {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Adelaide"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Brisbane"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Canberra"
+        } , {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Gold Coast"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Melbourne"
+        },
+         {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Newcastle"
+        },
+        {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Perth"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Sydney"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Townsville"
+        }]
+      %}
+      </tbody>
+    </table>
+    
+  </body>
+</html>

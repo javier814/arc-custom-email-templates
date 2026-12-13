@@ -1,0 +1,176 @@
+{% set has_richtext = (module.richtext_field is not none and module.richtext_field|trim != "") %}
+{% set has_ctas = module.cta_group|count > 0 %}
+{% set has_middle_ctas = module.cta_group_middle|count > 0 %}
+{% set has_image = (module.top_image.src is not none and module.top_image.src|trim != "") %}
+{% set has_middle_images = module.images|count > 0 %}
+{% set has_middle_text = (module.middle_richtext_field is not none and module.middle_richtext_field|trim != "") %}
+{% set has_bottom_images = module.bottom_images|count > 0 %}
+{% set has_bottom_text = (module.bottom_richtext_field is not none and module.bottom_richtext_field|trim != "") %}
+
+
+{% macro write_email_image_grid_image(image) -%}
+    {% if image.src %}
+        {% set sizeAttrs = 'width="100%" style="max-width: 600px; height: auto;"' %}
+        {% if image.size_type == 'auto' %}
+            {% set sizeAttrs = 'width="100%" style="max-width: 600px; height: auto;"' %}
+        {% elif item.image.size_type == 'auto_custom_max' %}
+            {% set sizeAttrs = 'width="100%" style="max-width: 600px; height: auto;"' %}
+        {% endif %}
+        {% set loadingAttr = image.loading != 'disabled' ? 'loading="lazy"' : '' %}
+        <img src="{{ image.src }}" alt="{{ image.alt }}" title="{{ image.alt }}" {{ loadingAttr }} {{ sizeAttrs }}>
+    {% endif %}
+{% endmacro -%}
+
+    <tr>
+      <td align="center">
+
+        <table class="email-intro" cellspacing="0" cellpadding="0" border="0" width="600" style="max-width:100%;border-spacing: 0;margin-left:auto;margin-right:auto;">
+
+            <tr>
+                <td class="intro-pad-top" style="line-height:50px;">&nbsp;</td>
+            </tr>  
+            {% if has_image %}
+                <tr>
+                  <td class="text-align-center email-intro__image">
+                    {{ write_email_image_grid_image(module.top_image) }}
+                  </td> 
+                </tr>
+                <tr>
+                    <td class="intro-pad-top" style="line-height:50px;">&nbsp;</td>
+                </tr> 
+            {% endif %}
+
+            {% if has_richtext %}
+                <tr>
+                    <td class="email-intro__text" style="font-size: 20px;hyphens: none;-webkit-hyphens: none;-ms-hyphens: none;word-break: normal;overflow-wrap: normal;">{{ module.richtext_field }} </td>
+                </tr>
+            {% endif %}
+
+            {% if has_middle_ctas %}
+                <tr>
+                  <td>
+                    <table align="right" border="0" cellspacing="0" cellpadding="0" style="margin: 0;">
+                      <tr>
+                        <td class="cta-item-wrapper">                                     
+                        {% for cta_item in module.cta_group_middle %}
+                            {% set href = cta_item.cta_link.url.href %}
+                            {% if cta_item.cta_link.url.type is equalto "EMAIL_ADDRESS" %}
+                                {% set href = "mailto:" + href %}
+                            {% endif %}
+                            {% if href %}
+                              <!--[if mso]>
+                              <v:roundrect   arcsize="50%" stroke="f" fillcolor="{{ primary_button_color }}" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" style="width:273px;height:40px;v-text-anchor:middle;color:#ffffff !important;" >
+                                  <w:anchorlock/>
+                                  <v:textbox inset="0,0,0,0">
+                                  <center>
+                              <![endif]-->
+                              <a class="cta-item {{cta_item.button_class}}" href="{{ href }}" style="font-family: Arial, sans-serif !important;font-size:19px;margin-top:0;margin-bottom:0;margin-right:0;margin-left:0;padding-top:0;padding-bottom:0;padding-right:24px;padding-left:24px;color:#ffffff;line-height:40px;background-color:{{ primary_button_color }};border-radius:5000px;display:inline-block;text-align:center;text-decoration:none;white-space:nowrap;-webkit-text-size-adjust:none;"
+                              {% if cta_item.cta_link.open_in_new_tab %}target="_blank" {% endif %}
+                              {% if cta_item.cta_link.rel %}rel="{{ cta_item.cta_link.rel }}" {% endif %}>
+                                  {{ cta_item.cta_label }}
+                              </a>
+                              <!--[if mso]>
+                                </center>
+                                </v:textbox>
+                            </v:roundrect>
+                            <![endif]-->
+                          {% endif %}
+                        {% endfor %}
+                        </td>
+                      </tr>  
+                    </table>
+                  </td>
+                </tr>
+            {% endif %}
+
+            <tr>
+                <td class="intro-pad-top" style="line-height:50px;">&nbsp;</td>
+            </tr>  
+
+            {% if has_middle_images %}
+                {% for image in module.images %}
+                    <tr>
+                        <td class="image-grid__image">
+                            {{ write_email_image_grid_image(image.image) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="intro-pad-top" style="line-height:50px;">&nbsp;</td>
+                    </tr>  
+                {% endfor %}
+            {% endif %}
+
+            {% if has_middle_text %}
+                <tr>
+                    <td class="email-intro__text" style="font-size:20px;word-break:break-word;overflow-wrap:break-word;hyphens:auto;"">{{ module.middle_richtext_field }} </td>
+                </tr>
+            {% endif %}
+
+            <tr>
+                <td class="intro-pad-top" style="line-height:50px;">&nbsp;</td>
+            </tr> 
+
+            {% if has_bottom_images %}
+                {% for image in module.bottom_images %}
+                    <tr>
+                        <td class="image-grid__image">
+                            {{ write_email_image_grid_image(image.bottom_image) }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="intro-pad-top" style="line-height:50px;">&nbsp;</td>
+                    </tr>  
+                {% endfor %}
+            {% endif %}
+
+            {% if has_bottom_text %}
+                <tr>
+                    <td class="email-intro__text" style="font-size: 20px;hyphens: none;-webkit-hyphens: none;-ms-hyphens: none;word-break: normal;overflow-wrap: normal;">{{ module.bottom_richtext_field }} </td>
+                </tr>
+            {% endif %}
+
+            {% if has_ctas %}
+                <tr>
+                  <td>
+                    <table align="right" border="0" cellspacing="0" cellpadding="0" style="margin: 0;">
+                      <tr>
+                        <td class="cta-item-wrapper">                                     
+                        {% for cta_item in module.cta_group %}
+                            {% set href = cta_item.cta_link.url.href %}
+                            {% if cta_item.cta_link.url.type is equalto "EMAIL_ADDRESS" %}
+                                {% set href = "mailto:" + href %}
+                            {% endif %}
+                            {% if href %}
+                          <!--[if mso]>
+                              <v:roundrect   arcsize="50%" stroke="f" fillcolor="{{ primary_button_color }}" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" style="width:273px;height:40px;v-text-anchor:middle;color:#ffffff !important;" >
+                                  <w:anchorlock/>
+                                  <v:textbox inset="0,0,0,0">
+                                  <center>
+                              <![endif]-->
+                              <a class="cta-item {{cta_item.button_class}}" href="{{ href }}" style="font-family: Arial, sans-serif !important;font-size:19px;margin-top:0;margin-bottom:0;margin-right:0;margin-left:0;padding-top:0;padding-bottom:0;padding-right:24px;padding-left:24px;color:#ffffff;line-height:40px;background-color:{{ primary_button_color }};border-radius:5000px;display:inline-block;text-align:center;text-decoration:none;white-space:nowrap;-webkit-text-size-adjust:none;"
+                              {% if cta_item.cta_link.open_in_new_tab %}target="_blank" {% endif %}
+                              {% if cta_item.cta_link.rel %}rel="{{ cta_item.cta_link.rel }}" {% endif %}>
+                                  {{ cta_item.cta_label }}
+                              </a>
+                          <!--[if mso]>
+                                </center>
+                                </v:textbox>
+                            </v:roundrect>
+                            <![endif]-->
+                          {% endif %}
+                        {% endfor %}
+                        </td>
+                      </tr>  
+                    </table>
+                  </td>
+                </tr>
+            {% endif %}
+
+            <tr>
+                <td class="intro-pad-bottom">&nbsp;</td>
+            </tr>
+
+        </table>
+
+      </td>
+    </tr>

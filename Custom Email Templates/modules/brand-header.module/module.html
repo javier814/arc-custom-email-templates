@@ -1,0 +1,105 @@
+{% set has_hero_image = (header_hero_image is not none and header_hero_image|trim != "") %}
+{% set has_arc_logo = (header_logo_image is not none and header_logo_image|trim != "") %}
+{% set has_date  = (module.date is not none and module.date|trim != "") %}
+
+{% set hero_image = "" %}
+{% set logo_image = "" %}
+
+ {% if has_hero_image or has_arc_logo or has_date %}
+
+        
+          {# 2 Col Header #}
+          <tr style="border-collapse:collapse;">
+            <td bgcolor="{{ branding_color_1 }}" align="center" style="background-color:{{ branding_color_1 }}; border-collapse:collapse;mso-line-height-rule:exactly;line-height:0;border-collapse: collapse;margin:0;padding:0;">
+              
+              <table id="top-bar" border="0" cellpadding="0" cellspacing="0" width="600" class="" align="center" style="width:100%; border-collapse:collapse;">
+                <tbody>
+                  <tr style="border-collapse:collapse;">
+                    <td class="spacer" style="border-collapse:collapse;mso-line-height-rule: exactly; line-height: 0;font-size:0px;">
+                      <div style="height:12px;font-size:0px;line-height:0px;">&nbsp;</div>
+                    </td>
+                  </tr>
+                  <tr style="border-collapse:collapse;">
+                    <td align="left" valign="middle" style="border-collapse:collapse;mso-line-height-rule:exactly;line-height: 0">                                
+                      <table border="0" cellpadding="0" cellspacing="0" width="600" class="w600" align="center" style="color: {{ branding_color_2 }};border-collapse: collapse;width:600px;">
+                        <tbody>
+                          <tr style="border-collapse:collapse;">
+                            <td align="left" valign="middle" class="top-date" style="border-collapse:collapse;font-family: arial, sans-serif;font-size:20px;color: {{ branding_color_2 }};mso-line-height-rule: exactly; line-height:22px; ">
+                              
+                              <span style="">
+                                <img src="{{ date_dot_image }}" alt="Architectus" width="17" class="topLogo" border="0" align="" style="display:inline-block;outline-style:none;text-decoration:none;height:auto;margin: 0; padding: 0;">
+                              </span>&nbsp;
+                              {% if has_date %}
+                              <!--[if mso]>
+                                <span style="color:{{ branding_color_2 }}; font-family:arial, sans-serif; font-size:20px;line-height:1.2;">
+                                <![endif]-->
+
+                              <span style="color: {{ branding_color_2 }} !important;text-decoration:none;">{{module.date}}</span>
+                              <!--[if mso]></span><![endif]-->
+                              {% endif %}
+                            </td>
+                            <td align="right" valign="middle" style="border-collapse:collapse;mso-line-height-rule: exactly;">
+                              {% if has_arc_logo %}
+                              <a href="https://architectus.com.au/" target="_blank" style="text-decoration:underline;">
+                                <img src="{{header_logo_image}}" alt="Architectus" width="118" class="topLogo" border="0" align="top" style="display:block;outline-style:none;text-decoration:none;height:auto;border-style:none;border-width:0;margin: 0; padding: 0;">
+                              </a>
+                              {% endif %}
+                            </td>                                   
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr style="border-collapse:collapse;">
+                    <td class="spacer" style="border-collapse:collapse;mso-line-height-rule: exactly; line-height: 0;">
+                      <div style="height:12px;font-size:1px;line-height:12px;">&nbsp;</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          {# Banner Image Header #}
+          <tr style="border-collapse:collapse;">
+            <td id="intro" align="center" style="background-color:{{ branding_color_1 }};border-collapse:collapse;mso-line-height-rule:exactly;line-height: 0">
+
+              <table border="0" cellpadding="0" cellspacing="0" width="600" class="" align="center" style="border-collapse: collapse;width:100%;">
+                <tbody>
+                  <tr style="border-collapse:collapse;">
+                    <td class="spacer" style="border-collapse:collapse;mso-line-height-rule: exactly; line-height: 0;">
+                      <div style="height:16px;font-size:1px;line-height:16px;">&nbsp;</div>
+                    </td>
+                  </tr><tr style="border-collapse:collapse;">
+                    <td class="spacer" style="border-collapse:collapse;mso-line-height-rule: exactly; line-height: 0;">
+                      <div style="height:12px;font-size:1px;line-height:12px;">&nbsp;</div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table class="w600" width="100%" border="0" cellspacing="0" cellpadding="0" id="introTable" style="border-collapse: collapse;width:100%;">
+                <tbody>
+
+                  <tr style="border-collapse:collapse;">
+                    <td width="600" align="center" class="spacer" style="border-collapse:collapse;">
+                      <div style="height:95px;font-size:1px;line-height:95px;">&nbsp;</div>
+                    </td>
+                  </tr><tr style="border-collapse:collapse;">
+                    <td align="center" style="border-collapse:collapse;">
+
+                      <img src="{{header_hero_image}}" alt="{{branding}}-image" title="{{branding}}-image" width="600" class="w600 oa" border="0" align="top" style="outline-style:none;text-decoration:none;display:block;height:auto;margin: 0; padding: 0;">    
+
+                    </td>
+                  </tr><tr style="border-collapse:collapse;">
+                    <td class="spacer" style="border-collapse:collapse;">
+                      <div style="height:22px;font-size:1px;line-height:22px;">&nbsp;</div>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </td>
+          </tr>
+       
+
+{% endif %}

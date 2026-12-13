@@ -1,0 +1,181 @@
+<!--
+    label: Operations Template
+    templateType: email
+    isAvailableForNewContent: false
+-->
+<!doctype html>
+<html>
+  <head>
+    <title>{% if content.html_title and content.html_title != '' %}{{ content.html_title }}{% else %}{{ content.body.subject }}{% endif %}</title>
+    {% if content.meta_description %}<meta name="description" content="{{ content.meta_description }}"/>{% endif %}
+    {% set branding = content.widgets.module_17249024534496.body.branding %}
+    <style type="text/css" id="hs-inline-css">
+      /*<![CDATA[*/
+      /* everything in this style tag will be inlined onto matching elements */
+      .email-wrapper {
+        font-family: helvetica, arial, sans-serif;
+      }
+
+      .email-wrapper .footer a {
+        font-weight: 400;
+      }
+      
+      .email-wrapper .footer__terms {
+        color: #a2a4a6;
+      }
+
+      .email-wrapper .footer__terms p {
+        margin: 0;
+      }
+
+      .email-wrapper .footer__terms p:first-child {
+        margin-top: 24px;
+      }
+
+      .email-wrapper--operations .header-container {
+        background-color: #b44d58;
+        color: #c0e2ca;
+      }
+
+      .email-wrapper--operations .header-container .date-field {
+        color: #c0e2ca;
+      }
+
+      .email-wrapper--operations .footer,
+      .email-wrapper--operations .footer a {
+        color: #b44d58;
+      }
+
+      .email-wrapper--operations .footer .social-media-link {
+        background-color: #b44d58;
+      }
+      /*]]>*/
+    </style>
+  </head>
+  <body class="email-wrapper email-wrapper--operations">
+    <!-- Preview text (text which appears right after subject in certain email clients) -->
+    <div id="preview_text" style="display:none;">{% text "preview_text" label="Preview Text <span class=help-text>This will be used as the preview text that displays in some email clients</span>", value="", no_wrapper=True %}</div>
+    <!-- View as webpage link -->
+    {% if content.create_page %}
+    <div>
+      Not rendering correctly? <a class="hubspot-mergetag" data-viewaswebpage="true" href="{{ view_as_page_url }}">View this email as a web page</a>.
+    </div>
+    {% endif %}
+
+    {% module "module_17249024534496"
+      path="/Custom Email Templates/modules/brand-header",
+      label="Header",
+      offset=0,
+      width=12,
+      branding="learning",
+      logo_image={
+        "alt" : "architectus-logo-top",
+        "height" : 34,
+        "loading" : "lazy",
+        "max_height" : 34,
+        "max_width" : 236,
+        "src" : "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-top-operations.png",
+        "width" : 236
+      },
+      main_image={
+        "alt" : "operations-title",
+        "height" : 118,
+        "loading" : "lazy",
+        "max_height" : 118,
+        "max_width" : 1200,
+        "src" : "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Banner%20Images/operations-title.png",
+        "width" : 1200
+      }
+    %}
+
+    {% module "module_17249100671572" path="/Custom Email Templates/modules/email-body", label="Body" %}
+
+    {% module "module_17249118116752"
+        path="/Custom Email Templates/modules/email-footer",
+        label="Footer",
+        offset=0,
+        width=12,
+        footer_links=[ {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Adelaide"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Brisbane"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Gold Coast"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Melbourne"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Perth"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Sydney"
+        }, {
+          "link" : {
+            "no_follow" : false,
+            "open_in_new_tab" : false,
+            "url" : {
+              "href" : "",
+              "type" : "EXTERNAL"
+            }
+          },
+          "link_label" : "Townsville"
+        } ],
+        footer_logo={
+          "alt" : "architectus-logo-bottom",
+          "height" : 41,
+          "loading" : "lazy",
+          "max_height" : 41,
+          "max_width" : 284,
+          "src" : "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Email%20Template%20Images/Logos/architectus-logo-bottom-operations.png",
+          "width" : 284
+        }
+      %}
+    
+  </body>
+</html>

@@ -1,0 +1,118 @@
+{% set footer_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Events/Events%20Website%20Assets/events-logo.png" %}
+{% set instagram_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Events/Events%20Website%20Assets/events-instagram.png" %}
+{% set linkedin_logo_image = "https://144803023.fs1.hubspotusercontent-eu1.net/hubfs/144803023/Events/Events%20Website%20Assets/events-linkedin.png" %}
+
+{% set has_post_terms_text  = (module.post_terms_text is not none and module.post_terms_text|trim != "") %}
+{% set has_arc_footer_logo = (footer_logo_image is not none and footer_logo_image|trim != "") %}
+<table align="center">
+  <tr align="center">
+  <td align="center">
+  
+    <table cellpadding="0" cellspacing="0" border="0" class="footer" width="580" style="max-width:100%;margin-left:auto;margin-right:auto;">
+      <tbody>
+        <tr style="border-collapse:collapse;">
+            <td class="spacer " colspan="2" style="border-collapse:collapse;">
+                <div style="height:80px;font-size:1px;line-height:80px;">&nbsp;</div>
+            </td>
+        </tr>
+   
+        <tr style="border-collapse:collapse;">
+          <td align="center" class="footerOuter" style="border-collapse:collapse;">
+            <table id="footer" border="0" cellpadding="0" cellspacing="0" width="580" style="-webkit-font-smoothing:antialiased;font-size:14px;">
+              <tbody>
+                <tr style="border-collapse:collapse;">
+                  <td width="580" align="left" valign="bottom" style="border-collapse:collapse;">         
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tbody>     
+                        <tr style="border-collapse:collapse;">
+                          {# Social Media Icon Buttons #}
+                          <td width="180" rowspan="2" align="left" valign="top" style="border-collapse:collapse;">
+                            <p style="text-align:left;font-family:helvetica, arial, sans-serif;line-height:1.2 !important;margin-top:0 !important;margin-bottom:10px !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;font-size:14px !important;color:#5d95b9 !important;font-weight:normal;">
+                              <a href="https://www.instagram.com/architectusau/#" target="_blank" style="color:#5d95b9 !important;text-decoration:none !important;">
+                                <img src="{{ instagram_logo_image }}" width="29" alt="architectus" label="architectus-logo" style="display:inline;outline-style:none;text-decoration:none;height:auto;border-style:none;border-width:0;">
+                              </a>&nbsp;
+                              <a href="https://linkedin.com/company/architectus" target="_blank" style="color:#5d95b9 !important;text-decoration:none !important;">
+                                <img src="{{ linkedin_logo_image }}" width="29" alt="architectus" label="architectus-logo" style="display:inline;outline-style:none;text-decoration:none;height:auto;border-style:none;border-width:0;">
+                              </a>
+                            </p>
+                          </td>
+                          {# End Social Media Icon Buttons #}
+                          {# ARC Locations #}
+                          <td width="240" rowspan="2" align="left" valign="top" style="border-collapse:collapse;">
+                            <p class="footer__link" style="color:#000000;text-align:left;font-family:helvetica, arial, sans-serif;line-height:1.2 !important;margin-top:0 !important;margin-bottom:10px !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;font-size:14px !important;font-weight:normal;">
+                            {% for item in module.footer_links %}
+                              {% set href = item.link.url.href %}
+                              {% if item.link.url.type is equalto "EMAIL_ADDRESS" %}
+                                {% set href = "mailto:" + href %}
+                              {% elif item.link.url.type is equalto "PHONE_NUMBER" %}
+                                {% set href = "tel:" + href %}
+                              {% endif %}
+
+                              {% if item.link.url.href %} 
+                                <a href="{{ href }}"{% if item.link.open_in_new_tab %} target="_blank"{% endif %}{% if item.link.rel %} rel="{{ item.link.rel }}"{% endif %} style="text-decoration:none;text-align:left;font-family:helvetica, arial, sans-serif;line-height:1.2 !important;margin-top:0 !important;margin-bottom:10px !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;font-size:14px !important;color:#5d95b9 !important;font-weight:normal;">
+                                  {{ item.link_label }}
+                                </a>
+                                <br style="line-height:100%;">
+                              {% else %}
+                                {{ item.link_label }}
+                                <br style="line-height:100%;">
+                              {% endif %}
+                            {% endfor %}
+                            </p> 
+                          </td>
+                          {# End ARC Locations #}
+                          {# Company Logo #}
+                          <td width="142" valign="top" style="border-collapse:collapse;">
+                            <a href="https://architectus.com.au/" target="_blank" style="text-decoration:underline !important;">
+                              <img src="{{ footer_logo_image }}" width="142" alt="architectus" label="architectus-logo" style="display:inline;outline-style:none;text-decoration:none;height:auto;border-style:none;border-width:0;">
+                            </a>
+                          </td>
+                          {# End Company Logo #}
+                        </tr>
+                        <tr style="border-collapse:collapse;">
+                          {# Contact and Unsubscribe #}
+                          <td valign="bottom" style="border-collapse:collapse;">
+                            <p style="text-align:left;font-family:helvetica, arial, sans-serif;line-height:1.2 !important;margin-top:0 !important;margin-bottom:10px !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;font-size:14px !important;color:#000000 !important;font-weight:normal;">
+                              <a class="footer__terms" href="https://architectus.com.au/contact/" target="_blank" style="text-decoration:none !important;color:#000000 !important;">Contact</a><br style="line-height:100%;">
+                              <a class="footer__terms" href="{{ unsubscribe_link }}" style="text-decoration:none !important;color:#000000 !important;" target="_blank">Unsubscribe</a>
+                            </p>
+                          </td>
+                          {# End Contact and Unsubscribe #}
+                        </tr>
+                        <tr style="border-collapse:collapse;">
+                          <td class="spacer " colspan="3" style="border-collapse:collapse;">
+                            <div style="height:80px;font-size:1px;line-height:80px;">&nbsp;</div>
+                          </td>
+                        </tr>         
+                      </tbody>
+                    </table>
+                  </td>
+                </tr> 
+                <tr style="border-collapse:collapse;">
+                  <td width="580" align="left" valign="bottom" style="border-collapse:collapse;">       
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tbody>
+                        <tr style="border-collapse:collapse;">
+                          <td class="footer__terms" style="border-collapse:collapse;font-size:12px !important;">
+                            <p style="margin-bottom:none !important;text-align:left;font-family:helvetica, arial, sans-serif;line-height:1.2 !important;margin-top:0 !important;margin-right:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !important;font-weight:normal;font-size:12px !important;color:#808080 !important">{{ module.post_terms_text }}</p>
+                            <p style="color:#808080 !important">{{ site_settings.company_name }}: {{ site_settings.company_street_address_1 }}{% if site_settings.company_city %}, {% endif %}{{ site_settings.company_city }}{% if site_settings.company_state %}, {% endif %}{{ site_settings.company_state }}{% if site_settings.company_country %}, {% endif %}{{ site_settings.company_country }}{% if site_settings.company_zip %}, {% endif %}{{ site_settings.company_zip }}<br><br></p>
+                          </td>
+                          <td style="border-collapse:collapse;">&nbsp;</td>
+                        </tr> 
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>    
+              </tbody>
+            </table> 
+          </td>
+        </tr>
+   
+      </tbody>
+    </table>
+
+  </td>
+</tr>
+</table>
+
+

@@ -1,0 +1,55 @@
+[ {
+  "id" : "c602d405-8d0b-5b38-ba1c-6a836e25387d",
+  "name" : "branding",
+  "label" : "Select Branding",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "wellbeing", "Wellbeing" ], [ "learning", "Learning" ], [ "it", "IT" ], [ "finance", "Finance" ], [ "responsibility", "Responsibility" ], [ "people", "People" ], [ "operations", "Operations" ], [ "design", "Design" ], [ "delivery", "Delivery" ], [ "client_comms", "Client + Comms" ], [ "digital_ai", "Digital + AI" ] ],
+  "multiple" : false,
+  "reordering_enabled" : true,
+  "preset" : null,
+  "type" : "choice",
+  "display_width" : null
+}, {
+  "id" : "768dca55-9acf-5942-568b-8e50c4924fbc",
+  "name" : "date",
+  "label" : "Date",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "display_width" : null
+}, {
+  "id" : "7a8b4f14-c58c-eb4e-e092-b39dc1dc5b8c",
+  "name" : "main_image",
+  "label" : "Main Image",
+  "required" : false,
+  "locked" : true,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : null,
+    "loading" : "lazy"
+  }
+}, {
+  "id" : "4aeddcef-0082-54cf-59c5-dbad4cd1635c",
+  "name" : "logo_image",
+  "label" : "Logo Image",
+  "required" : false,
+  "locked" : true,
+  "responsive" : true,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "display_width" : null,
+  "default" : {
+    "src" : "",
+    "alt" : null,
+    "loading" : "lazy"
+  }
+} ]
